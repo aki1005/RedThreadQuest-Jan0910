@@ -287,3 +287,12 @@ img.goods-img, img.gallery-img { cursor: zoom-in; }
   .lang-buttons { grid-template-columns: 1fr; }
 }
 .goods-img.is-placeholder, .gallery-img.is-placeholder { display: flex; }
+
+/* ---------- 首页装饰插画（豚鼠 / 黑猫） ---------- */
+.deco { pointer-events: none; position: absolute; user-select: none; }
+.deco--guinea { animation: guinea-bob 3.2s ease-in-out infinite; bottom: 6px; left: -18px; width: 150px; z-index: 2; }
+.deco--cat { bottom: 52px; right: -6px; transform: scaleX(-1); width: 84px; z-index: 2; }
+@keyframes guinea-bob { 0%, 100% { transform: translateY(0); } 50% { transform: translateY(-5px); } }
+@media (prefers-reduced-motion: reduce) { .deco--guinea { animation: none; } }
+.site-footer p.credit { font-size: 11px; margin-top: 8px; opacity: .8; }
+.site-footer p.credit a { text-decoration: underline; }

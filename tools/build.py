@@ -10,9 +10,15 @@
 请不要直接改 zh/、ko/ 里的 html，否则下次生成时会被覆盖。
 """
 from pathlib import Path
+import hashlib
 
 ROOT = Path(__file__).resolve().parent.parent
 LANG = "zh"
+
+
+def asset_version(name):
+    """用文件内容生成版本号，样式或脚本一改，访客浏览器就会重新加载。"""
+    return hashlib.md5((ROOT / "assets" / name).read_bytes()).hexdigest()[:8]
 
 
 def L(zh, ko):
@@ -72,7 +78,7 @@ def head(title):
     <link rel="preconnect" href="https://fonts.googleapis.com" />
     <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin />
     <link href="https://fonts.googleapis.com/css2?family=Nunito:wght@400;700;800;900&family={L('Noto+Sans+SC', 'Noto+Sans+KR')}:wght@400;500;700;900&display=swap" rel="stylesheet" />
-    <link rel="stylesheet" href="../assets/style.css" />
+    <link rel="stylesheet" href="../assets/style.css?v={asset_version('style.css')}" />
     <script>document.documentElement.classList.add("js");</script>
   </head>
   <body lang="{LANG}">
@@ -131,6 +137,7 @@ def footer():
             <li><b>{L('邮箱', '이메일')}</b>{TBD()}</li>
           </ul>
           <p>{L('请保管好个人物品，文明参与活动。现场如有疑问，欢迎随时向工作人员咨询。', '개인 소지품은 직접 관리해 주시고, 현장에서 궁금한 점은 언제든 스태프에게 문의해 주세요.')}</p>
+          <p class="credit">{L('装饰插画', '장식 일러스트')}: <a href="https://commons.wikimedia.org/wiki/File:Guinea_Pig_(NIH_BioArt_578).svg" target="_blank" rel="noopener">Guinea Pig (NIH BioArt 578)</a>, <a href="https://commons.wikimedia.org/wiki/File:Cat_silhouette.svg" target="_blank" rel="noopener">Cat silhouette</a> · Wikimedia Commons, Public Domain</p>
         </div>
         <span class="footer-mark">Red Thread Quest · 2nd Anniversary <b>♥</b></span>
       </div>
@@ -148,7 +155,7 @@ def tail(lightbox=False):
     </div>
 """
     return f"""{lb}
-    <script src="../assets/script.js"></script>
+    <script src="../assets/script.js?v={asset_version('script.js')}"></script>
   </body>
 </html>
 """
@@ -214,6 +221,9 @@ def page_index():
             <div class="cup-handle"></div>
             <div class="saucer"></div>
           </div>
+          <!-- 装饰插画来自 Wikimedia Commons（公有领域），见 images/deco/CREDITS.md -->
+          <img class="deco deco--cat" src="../images/deco/black-cat.svg" alt="" />
+          <img class="deco deco--guinea" src="../images/deco/guinea-pig.svg" alt="" />
         </div>
       </section>
 
@@ -464,5 +474,14 @@ def build():
             print("wrote", out.relative_to(ROOT) / f"{slug}.html")
 
 
+def update_root_index():
+    """语言选择页是手写的，这里只同步它的样式版本号。"""
+    import re
+    f = ROOT / "index.html"
+    html = re.sub(r'assets/style\.css(\?v=\w+)?"', f'assets/style.css?v={asset_version("style.css")}"', f.read_text(encoding="utf-8"))
+    f.write_text(html, encoding="utf-8")
+
+
 if __name__ == "__main__":
     build()
+    update_root_index()
