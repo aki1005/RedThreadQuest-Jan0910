@@ -40,6 +40,7 @@ VENUE_NAME = "카페 이상현상"
 VENUE_ADDR_KO = "서울특별시 마포구 와우산로35길 9-7 B1F"
 NAVER_MAP = "https://map.naver.com/p/search/" + "%EC%99%80%EC%9A%B0%EC%82%B0%EB%A1%9C35%EA%B8%B8%209-7"
 KAKAO_MAP = "https://map.kakao.com/?q=" + "%EC%99%80%EC%9A%B0%EC%82%B0%EB%A1%9C35%EA%B8%B8%209-7"
+GOOGLE_MAP = "https://www.google.com/maps/search/?api=1&query=" + "%EC%84%9C%EC%9A%B8%ED%8A%B9%EB%B3%84%EC%8B%9C%20%EB%A7%88%ED%8F%AC%EA%B5%AC%20%EC%99%80%EC%9A%B0%EC%82%B0%EB%A1%9C35%EA%B8%B8%209-7"
 X_URL = "https://x.com/RTQ_HappyDay"
 
 
@@ -257,11 +258,12 @@ def page_info():
           <article class="info-card info-card--address">
             <div class="card-icon">⌂</div>
             <p class="card-label">{L('活动地点', '장소')}</p>
-            <h3>{VENUE_NAME}{L('<br /><small>Cafe 이상현상（异常现象）</small>', '')}</h3>
+            <h3>{VENUE_NAME}</h3>
             <p class="card-detail">{VENUE_ADDR_KO}<br />{L('韩国首尔麻浦区 · 地下一层（B1F）<br />打车或导航时可直接出示上方韩文地址', '지하 1층 (B1F)')}</p>
             <div class="map-links">
               <a href="{NAVER_MAP}" target="_blank" rel="noopener">{L('Naver 地图', '네이버 지도')} ↗</a>
               <a href="{KAKAO_MAP}" target="_blank" rel="noopener">{L('Kakao 地图', '카카오맵')} ↗</a>
+              <a href="{GOOGLE_MAP}" target="_blank" rel="noopener">{L('Google 地图', '구글 지도')} ↗</a>
             </div>
           </article>
           <article class="info-card info-card--transport">

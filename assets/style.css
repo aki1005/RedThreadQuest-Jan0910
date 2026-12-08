@@ -297,7 +297,8 @@ img.goods-img, img.gallery-img { cursor: zoom-in; }
 .site-footer p.credit { font-size: 11px; margin-top: 8px; opacity: .8; }
 .site-footer p.credit a { text-decoration: underline; }
 .info-card h3 small { color: var(--muted); display: block; font-size: 12px; font-weight: 500; letter-spacing: 0; margin-top: 4px; }
-.map-links { bottom: 20px; display: flex; flex-wrap: wrap; gap: 8px; justify-content: flex-end; left: 22px; position: absolute; right: 20px; }
+.info-card--address { padding-bottom: 22px; }
+.map-links { display: flex; flex-wrap: wrap; gap: 8px; justify-content: flex-end; margin-top: 18px; }
 .map-links a { background: rgba(255,255,255,.8); border-radius: 20px; color: var(--blue-ink); font-size: 11px; font-weight: 700; padding: 6px 12px; }
 .map-links a:hover { background: white; }
 .contact-list a { color: var(--blue-ink); text-decoration: underline; }
