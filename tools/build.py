@@ -33,7 +33,14 @@ TBD = lambda: L("【待填写】", "【입력 예정】")
 # ============================================================
 # 基本信息（两种语言共用）
 # ============================================================
-EVENT_START = "2027-01-09T10:00:00+08:00"  # 倒计时目标时间（北京时间）
+EVENT_START = "2027-01-09T10:00:00+09:00"  # 倒计时目标时间（韩国时间，开始时间待确认）
+
+# 活动地点（来自官方 X 账号 @RTQ_HappyDay 主页）
+VENUE_NAME = "카페 이상현상"
+VENUE_ADDR_KO = "서울특별시 마포구 와우산로35길 9-7 B1F"
+NAVER_MAP = "https://map.naver.com/p/search/" + "%EC%99%80%EC%9A%B0%EC%82%B0%EB%A1%9C35%EA%B8%B8%209-7"
+KAKAO_MAP = "https://map.kakao.com/?q=" + "%EC%99%80%EC%9A%B0%EC%82%B0%EB%A1%9C35%EA%B8%B8%209-7"
+X_URL = "https://x.com/RTQ_HappyDay"
 
 
 def site_name():
@@ -131,9 +138,9 @@ def footer():
         <div>
           <strong>{L('联系我们 / 获取最新消息', '문의 / 최신 소식')}</strong>
           <ul class="contact-list">
-            <li><b>{L('微博', 'Weibo')}</b>{TBD()}</li>
-            <li><b>{L('小红书', 'X (Twitter)')}</b>{TBD()}</li>
-            <li><b>{L('QQ 群', '카카오톡 오픈채팅')}</b>{TBD()}</li>
+            <li><b>{L('官方 X', '공식 X')}</b><a href="{X_URL}" target="_blank" rel="noopener">@RTQ_HappyDay</a></li>
+            <li><b>{L('微博', '카카오톡 오픈채팅')}</b>{TBD()}</li>
+            <li><b>{L('小红书', '인스타그램')}</b>{TBD()}</li>
             <li><b>{L('邮箱', '이메일')}</b>{TBD()}</li>
           </ul>
           <p>{L('请保管好个人物品，文明参与活动。现场如有疑问，欢迎随时向工作人员咨询。', '개인 소지품은 직접 관리해 주시고, 현장에서 궁금한 점은 언제든 스태프에게 문의해 주세요.')}</p>
@@ -197,7 +204,7 @@ def page_index():
           <p class="hero-lede">{L('【待填写：一两句活动介绍】<br />在这里写活动主题或想对来访者说的话。', '【입력 예정: 행사 소개 한두 문장】<br />행사 테마나 방문객에게 전하고 싶은 말을 적어 주세요.')}</p>
           <ul class="hero-facts">
             <li><b>{L('日期', '일정')}</b>{date_text()}</li>
-            <li><b>{L('城市', '도시')}</b>{TBD()}</li>
+            <li><b>{L('地点', '장소')}</b>{L('韩国首尔 · 弘大', '서울 마포구 · 홍대')}</li>
           </ul>
           <div class="countdown" data-countdown="{EVENT_START}" data-started-label="{L('活动进行中', '행사 진행 중')}" data-started-text="{L('欢迎光临 ♡', '어서 오세요 ♡')}" aria-live="polite">
             <span class="countdown-label">{L('距离活动开始', '오픈까지')}</span>
@@ -250,18 +257,20 @@ def page_info():
           <article class="info-card info-card--address">
             <div class="card-icon">⌂</div>
             <p class="card-label">{L('活动地点', '장소')}</p>
-            <h3>{L('【店名待填写】', '【매장명 입력 예정】')}</h3>
-            <p class="card-detail">{L('【详细地址】<br />【楼层 / 门牌号】', '【상세 주소】<br />【층 / 호수】')}</p>
-            <!-- 把 href 换成地图链接 -->
-            <a class="card-tag" href="#" target="_blank" rel="noopener">{L('打开地图导航', '지도 열기')} ↗</a>
+            <h3>{VENUE_NAME}{L('<br /><small>Cafe 이상현상（异常现象）</small>', '')}</h3>
+            <p class="card-detail">{VENUE_ADDR_KO}<br />{L('韩国首尔麻浦区 · 地下一层（B1F）<br />打车或导航时可直接出示上方韩文地址', '지하 1층 (B1F)')}</p>
+            <div class="map-links">
+              <a href="{NAVER_MAP}" target="_blank" rel="noopener">{L('Naver 地图', '네이버 지도')} ↗</a>
+              <a href="{KAKAO_MAP}" target="_blank" rel="noopener">{L('Kakao 地图', '카카오맵')} ↗</a>
+            </div>
           </article>
           <article class="info-card info-card--transport">
             <div class="card-icon">⌁</div>
             <p class="card-label">{L('交通方式', '교통편')}</p>
             <ul class="transport-list">
-              <li><b>{L('地铁', '지하철')}</b>{L('【线路 / 站点 / 出口 / 步行时间】', '【노선 / 역 / 출구 / 도보 시간】')}</li>
-              <li><b>{L('公交', '버스')}</b>{L('【线路 / 站点】', '【노선 / 정류장】')}</li>
-              <li><b>{L('自驾', '자차')}</b>{L('【附近停车场 / 收费】', '【주변 주차장 / 요금】')}</li>
+              <li><b>{L('地铁', '지하철')}</b>{L('弘大入口站（2号线 / 机场铁路 / 京义中央线），步行约 5–10 分钟', '홍대입구역 (2호선 / 공항철도 / 경의중앙선)에서 도보 약 5~10분')}</li>
+              <li><b>{L('备选', '기타')}</b>{L('新村站（2号线），步行约 10–15 分钟', '신촌역 (2호선)에서 도보 약 10~15분')}</li>
+              <li><b>{L('提示', '안내')}</b>{L('弘大一带停车位少，建议乘坐地铁前往；具体出口和路线请以地图导航为准', '홍대 일대는 주차가 어려우니 대중교통 이용을 권장합니다. 출구와 경로는 지도 앱에서 확인해 주세요')}</li>
             </ul>
           </article>
           <article class="info-card info-card--hours">
@@ -354,8 +363,8 @@ def page_booking():
 # 图片放在 images/goods/ 下，填文件名即可，例如 "badge.jpg"
 def goods_items():
     return [
-        (L("徽章", "캔뱃지"), L("【制品名称】", "【굿즈명】"), L("【尺寸 / 材质 / 款式数】", "【크기 / 소재 / 종류】"), "¥ --", L("限量", "한정"), None),
-        (L("立牌", "아크릴 스탠드"), L("【制品名称】", "【굿즈명】"), L("【尺寸 / 材质 / 款式数】", "【크기 / 소재 / 종류】"), "¥ --", L("限量", "한정"), None),
+        (L("徽章", "캔뱃지"), L("【制品名称】", "【굿즈명】"), L("【尺寸 / 材质 / 款式数】", "【크기 / 소재 / 종류】"), "₩ --", L("限量", "한정"), None),
+        (L("立牌", "아크릴 스탠드"), L("【制品名称】", "【굿즈명】"), L("【尺寸 / 材质 / 款式数】", "【크기 / 소재 / 종류】"), "₩ --", L("限量", "한정"), None),
         (L("饮品特典", "음료 특전"), L("【制品名称】", "【굿즈명】"), L("【获取方式】", "【증정 방법】"), L("赠品", "증정"), L("先到先得", "선착순"), None),
     ]
 
