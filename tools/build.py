@@ -363,13 +363,21 @@ def page_booking():
 """
 
 
-# 普通无料：(类型, 名称, 规格说明, 图片文件名或 None)，图片放在 images/goods/
+# 普通无料：(类型, 名称, 规格说明（可留空 ""）, 图片文件名或 None)，图片放在 images/goods/
 # 全部为无料：现场购买饮品即可获得，不单独售卖
 def goods_items():
+    paper, badge, acrylic = L("纸品", "지류"), L("徽章", "뱃지"), L("亚克力", "아크릴")
     return [
-        (L("【类型】", "【종류】"), L("【制品名称】", "【굿즈명】"), L("【尺寸 / 材质 / 款式数】", "【크기 / 소재 / 종류 수】"), None),
-        (L("【类型】", "【종류】"), L("【制品名称】", "【굿즈명】"), L("【尺寸 / 材质 / 款式数】", "【크기 / 소재 / 종류 수】"), None),
-        (L("【类型】", "【종류】"), L("【制品名称】", "【굿즈명】"), L("【尺寸 / 材质 / 款式数】", "【크기 / 소재 / 종류 수】"), None),
+        (paper, L("明信片 ①", "포스트카드 ①"), "", "goods-01.jpg"),
+        (paper, L("明信片 ②", "포스트카드 ②"), "", "goods-02.jpg"),
+        (badge, L("徽章套组", "뱃지 세트"), "", "goods-03.jpg"),
+        (acrylic, L("亚克力挂件", "아크릴 키링"), "", "goods-04.jpg"),
+        (acrylic, L("亚克力小立牌", "코롯토"), "", "goods-05.jpg"),
+        (paper, L("明信片 ③", "포스트카드 ③"), "", "goods-06.jpg"),
+        (paper, L("方卡", "스퀘어 카드"), "", "goods-07.jpg"),
+        (paper, L("拍立得", "폴라로이드"), "", "goods-08.jpg"),
+        (paper, L("明信片 ④", "포스트카드 ④"), "", "goods-09.jpg"),
+        (paper, L("透明小卡", "투명 포토카드"), "", "goods-10.jpg"),
     ]
 
 
@@ -392,8 +400,7 @@ def page_goods():
             <div class="goods-body">
               <span class="goods-type">{typ}</span>
               <h3>{name}</h3>
-              <p class="goods-meta">{meta}</p>
-              <p class="goods-price">{L("无料", "무료")}<span>{L("购买饮品即可获得", "음료 구매 시 증정")}</span></p>
+{f'              <p class="goods-meta">{meta}</p>' + chr(10) if meta else ""}              <p class="goods-price">{L("无料", "무료")}<span>{L("购买饮品即可获得", "음료 구매 시 증정")}</span></p>
             </div>
           </article>""")
     gal = []

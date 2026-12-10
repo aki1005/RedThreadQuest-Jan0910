@@ -179,7 +179,7 @@ a.card-tag:hover { background: white; }
 .goods-grid { display: grid; gap: 17px; grid-template-columns: repeat(auto-fill, minmax(240px, 1fr)); }
 .goods-card { background: var(--paper); border-radius: 20px; box-shadow: var(--shadow); overflow: hidden; transition: transform .25s; }
 .goods-card:hover { transform: translateY(-5px); }
-.goods-img { aspect-ratio: 1; display: block; object-fit: cover; width: 100%; }
+.goods-img { aspect-ratio: 3 / 4; display: block; object-fit: cover; width: 100%; }
 img.goods-img, img.gallery-img { cursor: zoom-in; }
 .goods-body { padding: 18px 20px 20px; }
 .goods-type { background: var(--blue); border-radius: 10px; color: var(--blue-ink); font-size: 11px; padding: 3px 9px; }
