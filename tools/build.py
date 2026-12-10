@@ -76,7 +76,7 @@ def head(title):
   <head>
     <meta charset="UTF-8" />
     <meta name="viewport" content="width=device-width, initial-scale=1.0" />
-    <meta name="theme-color" content="#fffbf0" />
+    <meta name="theme-color" content="#fff8fb" />
     <title>{full}</title>
     <meta name="description" content="{L('红线挑战（Red Thread Quest）二周年线下咖啡厅活动：地点、交通、场次、预约与活动制品。', '홍실 퀘스트(Red Thread Quest) 2주년 카페: 장소, 교통, 회차, 예약 및 굿즈 안내.')}" />
     <meta name="robots" content="noai, noimageai, noimageindex" />
@@ -220,7 +220,7 @@ def page_index():
         </div>
         <div class="hero-art" role="img" aria-label="{L('原创咖啡杯插画', '커피잔 일러스트')}">
           <span class="thread"></span>
-          <span class="spark spark--one">✦</span>
+          <span class="spark spark--one">♥</span>
           <span class="spark spark--two">✧</span>
           <span class="cloud cloud--one"></span>
           <span class="cloud cloud--two"></span>
