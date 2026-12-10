@@ -302,3 +302,6 @@ img.goods-img, img.gallery-img { cursor: zoom-in; }
 .map-links a { background: rgba(255,255,255,.8); border-radius: 20px; color: var(--blue-ink); font-size: 11px; font-weight: 700; padding: 6px 12px; }
 .map-links a:hover { background: white; }
 .contact-list a { color: var(--blue-ink); text-decoration: underline; }
+
+/* 图片保护：禁止选中、拖拽、iOS 长按菜单 */
+img.goods-img, img.gallery-img, .lightbox img { -webkit-touch-callout: none; -webkit-user-drag: none; user-select: none; -webkit-user-select: none; }

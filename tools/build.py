@@ -79,6 +79,7 @@ def head(title):
     <meta name="theme-color" content="#fffbf0" />
     <title>{full}</title>
     <meta name="description" content="{L('红线挑战（Red Thread Quest）二周年线下咖啡厅活动：地点、交通、场次、预约与活动制品。', '홍실 퀘스트(Red Thread Quest) 2주년 카페: 장소, 교통, 회차, 예약 및 굿즈 안내.')}" />
+    <meta name="robots" content="noai, noimageai, noimageindex" />
     <meta property="og:title" content="{site_name()}" />
     <meta property="og:description" content="{date_text()}" />
     <meta property="og:image" content="../images/posters/cover.jpg" />
@@ -400,7 +401,7 @@ def page_goods():
         pic = (f'<img class="gallery-img" src="../images/posters/{img}" alt="{cap}" loading="lazy" />' if img
                else f'<div class="gallery-img is-placeholder">{L("宣传图待上传", "이미지 준비 중")}</div>')
         gal.append(f'          <figure class="gallery-item">{pic}<figcaption>{cap}</figcaption></figure>')
-    return page_hero("GOODS &amp; MERCH", L("活动制品", "굿즈"), L("图片仅供参考，请以实物为准。点击图片可放大查看。", "이미지는 참고용이며 실제 상품과 다를 수 있습니다. 이미지를 누르면 크게 볼 수 있습니다.")) + f"""
+    return page_hero("GOODS &amp; MERCH", L("活动制品", "굿즈"), L("图片仅供参考，请以实物为准。点击图片可放大查看。<br />本页图片版权归主办方所有，禁止保存、转载、二次加工及用于 AI 训练。", "이미지는 참고용이며 실제 상품과 다를 수 있습니다. 이미지를 누르면 크게 볼 수 있습니다.<br />모든 이미지의 저작권은 주최 측에 있으며, 저장·재배포·2차 가공 및 AI 학습 이용을 금지합니다.")) + f"""
       <section class="section reveal">
         <div class="goods-grid">
 {chr(10).join(cards)}

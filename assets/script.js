@@ -84,6 +84,15 @@ document.addEventListener("keydown", (e) => {
   if (lightbox && e.key === "Escape" && !lightbox.hidden) closeLightbox();
 });
 
+// ---------- 图片保护：禁止右键另存、拖拽、长按保存 ----------
+const PROTECTED = "img.gallery-img, img.goods-img, .lightbox img";
+["contextmenu", "dragstart"].forEach((type) =>
+  document.addEventListener(type, (e) => {
+    if (e.target.closest && e.target.closest(PROTECTED)) e.preventDefault();
+  })
+);
+document.querySelectorAll(PROTECTED).forEach((img) => img.setAttribute("draggable", "false"));
+
 // ---------- 滚动进场动画 ----------
 const revealObserver = new IntersectionObserver(
   (entries) => {
