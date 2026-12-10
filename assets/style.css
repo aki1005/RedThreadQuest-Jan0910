@@ -307,11 +307,9 @@ img.goods-img, img.gallery-img, .lightbox img { -webkit-touch-callout: none; -we
 .art { background: none; border: 0; cursor: pointer; padding: 0; position: absolute; -webkit-tap-highlight-color: transparent; transition: transform .35s cubic-bezier(.3,1.6,.5,1); }
 .art img { display: block; pointer-events: none; width: 100%; -webkit-touch-callout: none; -webkit-user-drag: none; user-select: none; }
 .art:focus-visible { outline: 3px solid var(--blue-deep); outline-offset: 4px; border-radius: 16px; }
-.sticker img { background: #fff; border: 3px solid #fff; border-radius: 26%; box-shadow: 0 8px 18px rgba(236,127,163,.28), 0 0 0 2px var(--pink); }
+/* hug.jpg 原图是白底：用正片叠底让白色融进背景，看起来是透明底（不改动原图） */
+.art.sticker { mix-blend-mode: multiply; }
 .hero-art .art { --r: 0deg; transform: translate(var(--px, 0), var(--py, 0)) rotate(var(--r)); }
-.art--duo { bottom: 30px; left: 50%; margin-left: -170px; width: 340px; z-index: 2; }
-.art--hug { --r: -9deg !important; left: 0; top: 18px; width: 112px; z-index: 3; }
-.art--sketch { --r: 8deg !important; right: -4px; top: 0; width: 128px; z-index: 3; }
 .hero-art .art:hover { --r: 0deg !important; }
 .hero-art .art.is-pop, .art.is-pop { animation: art-pop .55s cubic-bezier(.3,1.6,.5,1); }
 .spark--three { color: var(--thread); font-size: 18px; left: 140px; position: absolute; top: 40px; }
@@ -333,3 +331,27 @@ img.goods-img, img.gallery-img, .lightbox img { -webkit-touch-callout: none; -we
   .page-hero h1, .page-hero .eyebrow { padding-right: 90px; }
 }
 @media (prefers-reduced-motion: reduce) { .art, .float-heart, .say-bubble { animation: none !important; transition: none !important; } }
+
+/* 首页两个小人：同一张图各显示一半，点击跳起 */
+.art--chibi { bottom: 30px; height: 193px; overflow: visible; width: 170px; z-index: 2; }
+.art--left { left: calc(50% - 170px); }
+.art--right { left: 50%; }
+.chibi-jump { display: block; height: 100%; overflow: hidden; position: relative; transform-origin: 50% 100%; width: 100%; }
+.chibi-jump img { left: 0; max-width: none; position: absolute; top: 0; width: 340px; }
+.art--right .chibi-jump img { left: -170px; }
+.art--chibi.is-pop { animation: none; }
+.art--chibi.is-jump .chibi-jump { animation: chibi-jump .75s cubic-bezier(.3,.7,.4,1); }
+.art--chibi:after { background: rgba(184,74,114,.18); border-radius: 50%; bottom: -4px; content: ""; height: 10px; left: 25%; position: absolute; transition: transform .2s; width: 50%; }
+.art--chibi.is-jump:after { animation: chibi-shadow .75s cubic-bezier(.3,.7,.4,1); }
+@keyframes chibi-jump {
+  0% { transform: translateY(0) scale(1, 1); }
+  12% { transform: translateY(0) scale(1.12, .86); }
+  40% { transform: translateY(-70px) scale(.94, 1.08) rotate(-4deg); }
+  55% { transform: translateY(-74px) scale(1, 1) rotate(3deg); }
+  80% { transform: translateY(0) scale(1.1, .9); }
+  90% { transform: translateY(-8px) scale(.98, 1.03); }
+  100% { transform: translateY(0) scale(1, 1); }
+}
+@keyframes chibi-shadow { 40%, 55% { transform: scale(.55); opacity: .5; } }
+@media (prefers-reduced-motion: reduce) { .art--chibi.is-jump .chibi-jump, .art--chibi.is-jump:after { animation: none; } }
+.art--chibi .say-bubble { animation: say-in .3s ease-out .6s backwards; top: -30px; }

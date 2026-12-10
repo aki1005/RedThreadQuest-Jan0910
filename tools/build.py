@@ -234,9 +234,9 @@ def page_index():
           <span class="spark spark--two" data-depth="10">✧</span>
           <span class="spark spark--three" data-depth="18">♥</span>
           <div class="sun-disc" data-depth="4"></div>
-          <button class="art art--duo" type="button" data-depth="8" data-say="{L('欢迎光临 ♡', '어서 오세요 ♡')}" aria-label="{L('点一下', '눌러 보세요')}"><img src="../images/deco/duo.png" alt="" draggable="false" /></button>
-          <button class="art art--hug sticker" type="button" data-depth="16" aria-label="{L('点一下', '눌러 보세요')}"><img src="../images/deco/hug.jpg" alt="" draggable="false" /></button>
-          <button class="art art--sketch" type="button" data-depth="12" aria-label="{L('点一下', '눌러 보세요')}"><img src="../images/deco/sketch.png" alt="" draggable="false" /></button>
+          <!-- 两个小人用同一张图左右各显示一半，分别点击可跳起 -->
+          <button class="art art--chibi art--left" type="button" data-depth="8" data-say="{L('欢迎光临 ♡', '어서 오세요 ♡')}" aria-label="{L('点一下', '눌러 보세요')}"><span class="chibi-jump"><img src="../images/deco/duo.png" alt="" draggable="false" /></span></button>
+          <button class="art art--chibi art--right" type="button" data-depth="8" data-say="{L('欢迎光临 ♡', '어서 오세요 ♡')}" aria-label="{L('点一下', '눌러 보세요')}"><span class="chibi-jump"><img src="../images/deco/duo.png" alt="" draggable="false" /></span></button>
           <span class="art-hint" aria-hidden="true">{L('点点看 ♡', '눌러 보세요 ♡')}</span>
         </div>
       </section>

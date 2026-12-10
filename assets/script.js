@@ -132,9 +132,10 @@ document.querySelectorAll(".art").forEach((art) => {
     const r = art.getBoundingClientRect();
     const x = e.clientX || r.left + r.width / 2;
     const y = e.clientY || r.top + r.height / 2;
-    art.classList.remove("is-pop");
+    const cls = art.classList.contains("art--chibi") ? "is-jump" : "is-pop";
+    art.classList.remove(cls);
     void art.offsetWidth;
-    art.classList.add("is-pop");
+    art.classList.add(cls);
     burstHearts(x, y);
     const say = art.dataset.say;
     if (say && !art.querySelector(".say-bubble")) {
@@ -142,7 +143,7 @@ document.querySelectorAll(".art").forEach((art) => {
       b.className = "say-bubble";
       b.textContent = say;
       art.appendChild(b);
-      setTimeout(() => b.remove(), 1600);
+      setTimeout(() => b.remove(), 2200);
     }
     const hint = document.querySelector(".art-hint");
     if (hint) hint.remove();
