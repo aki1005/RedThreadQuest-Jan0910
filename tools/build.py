@@ -147,8 +147,9 @@ def footer():
             <li><b>{L('邮箱', '이메일')}</b>{TBD()}</li>
           </ul>
           <p>{L('请保管好个人物品，文明参与活动。现场如有疑问，欢迎随时向工作人员咨询。', '개인 소지품은 직접 관리해 주시고, 현장에서 궁금한 점은 언제든 스태프에게 문의해 주세요.')}</p>
-          <p class="credit">{L('装饰插画', '장식 일러스트')}: <a href="https://commons.wikimedia.org/wiki/File:Guinea_Pig_(NIH_BioArt_578).svg" target="_blank" rel="noopener">Guinea Pig (NIH BioArt 578)</a>, <a href="https://commons.wikimedia.org/wiki/File:Cat_silhouette.svg" target="_blank" rel="noopener">Cat silhouette</a> · Wikimedia Commons, Public Domain</p>
+          <p class="credit">{L('网站内所有插画与制品图片 © 主办方，禁止保存、转载、二次加工及用于 AI 训练。', '사이트 내 모든 일러스트와 굿즈 이미지 © 주최 측. 저장·재배포·2차 가공 및 AI 학습 이용을 금지합니다.')}</p>
         </div>
+        <button class="art art--footer sticker" type="button" aria-label="{L('点一下', '눌러 보세요')}"><img src="../images/deco/hug.jpg" alt="" draggable="false" /></button>
         <span class="footer-mark">Red Thread Quest · 2nd Anniversary <b>♥</b></span>
       </div>
     </footer>
@@ -171,8 +172,17 @@ def tail(lightbox=False):
 """
 
 
+PAGE_ART = ["sketch.png", "hug.jpg", "duo.png"]
+_page_art_i = [0]
+
+
 def page_hero(eyebrow, title, note):
+    # 子页面右上角轮流放一张主办方插画，可点击互动
+    art = PAGE_ART[_page_art_i[0] % len(PAGE_ART)]
+    _page_art_i[0] += 1
+    cls = "art art--page sticker" if art.endswith(".jpg") else "art art--page"
     return f"""      <section class="page-hero reveal">
+        <button class="{cls}" type="button" aria-label="{L('点一下', '눌러 보세요')}"><img src="../images/deco/{art}" alt="" draggable="false" /></button>
         <p class="eyebrow"><span class="eyebrow-dot"></span>{eyebrow}</p>
         <h1>{title}</h1>
         <p class="page-note">{note}</p>
@@ -218,22 +228,16 @@ def page_index():
             <a class="ghost-button" href="sessions.html">{L('查看场次', '회차 보기')}</a>
           </div>
         </div>
-        <div class="hero-art" role="img" aria-label="{L('原创咖啡杯插画', '커피잔 일러스트')}">
-          <span class="thread"></span>
-          <span class="spark spark--one">♥</span>
-          <span class="spark spark--two">✧</span>
-          <span class="cloud cloud--one"></span>
-          <span class="cloud cloud--two"></span>
-          <div class="sun-disc"></div>
-          <div class="cup-illustration">
-            <div class="cup-steam"><i></i><i></i></div>
-            <div class="cup"><span class="cup-latte">2nd</span></div>
-            <div class="cup-handle"></div>
-            <div class="saucer"></div>
-          </div>
-          <!-- 装饰插画来自 Wikimedia Commons（公有领域），见 images/deco/CREDITS.md -->
-          <img class="deco deco--cat" src="../images/deco/black-cat.svg" alt="" />
-          <img class="deco deco--guinea" src="../images/deco/guinea-pig.svg" alt="" />
+        <div class="hero-art" data-parallax aria-label="{L('主办方原创插画', '주최 측 오리지널 일러스트')}">
+          <span class="thread" data-depth="6"></span>
+          <span class="spark spark--one" data-depth="14">♥</span>
+          <span class="spark spark--two" data-depth="10">✧</span>
+          <span class="spark spark--three" data-depth="18">♥</span>
+          <div class="sun-disc" data-depth="4"></div>
+          <button class="art art--duo" type="button" data-depth="8" data-say="{L('欢迎光临 ♡', '어서 오세요 ♡')}" aria-label="{L('点一下', '눌러 보세요')}"><img src="../images/deco/duo.png" alt="" draggable="false" /></button>
+          <button class="art art--hug sticker" type="button" data-depth="16" aria-label="{L('点一下', '눌러 보세요')}"><img src="../images/deco/hug.jpg" alt="" draggable="false" /></button>
+          <button class="art art--sketch" type="button" data-depth="12" aria-label="{L('点一下', '눌러 보세요')}"><img src="../images/deco/sketch.png" alt="" draggable="false" /></button>
+          <span class="art-hint" aria-hidden="true">{L('点点看 ♡', '눌러 보세요 ♡')}</span>
         </div>
       </section>
 
