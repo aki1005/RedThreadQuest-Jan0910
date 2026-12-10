@@ -133,6 +133,8 @@ def pager(current):
 
 
 def footer():
+    # 中文版不显示微博；韩文版保留카카오톡 오픈채팅
+    kakao = L("", f"            <li><b>카카오톡 오픈채팅</b>{TBD()}</li>\n")
     return f"""
     <footer class="site-footer">
       <div class="footer-inner">
@@ -140,8 +142,7 @@ def footer():
           <strong>{L('联系我们 / 获取最新消息', '문의 / 최신 소식')}</strong>
           <ul class="contact-list">
             <li><b>{L('官方 X', '공식 X')}</b><a href="{X_URL}" target="_blank" rel="noopener">@RTQ_HappyDay</a></li>
-            <li><b>{L('微博', '카카오톡 오픈채팅')}</b>{TBD()}</li>
-            <li><b>{L('小红书', '인스타그램')}</b>{TBD()}</li>
+{kakao}            <li><b>{L('小红书', '인스타그램')}</b>{TBD()}</li>
             <li><b>{L('邮箱', '이메일')}</b>{TBD()}</li>
           </ul>
           <p>{L('请保管好个人物品，文明参与活动。现场如有疑问，欢迎随时向工作人员咨询。', '개인 소지품은 직접 관리해 주시고, 현장에서 궁금한 점은 언제든 스태프에게 문의해 주세요.')}</p>
