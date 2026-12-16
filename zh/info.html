@@ -14,7 +14,7 @@
     <link rel="preconnect" href="https://fonts.googleapis.com" />
     <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin />
     <link href="https://fonts.googleapis.com/css2?family=Nunito:wght@400;700;800;900&family=Noto+Sans+SC:wght@400;500;700;900&display=swap" rel="stylesheet" />
-    <link rel="stylesheet" href="../assets/style.css?v=be5f7edc" />
+    <link rel="stylesheet" href="../assets/style.css?v=2f0364d6" />
     <script>document.documentElement.classList.add("js");</script>
   </head>
   <body lang="zh">
@@ -24,7 +24,7 @@
     <header class="site-header">
       <div class="header-inner">
         <a class="brand" href="index.html">
-          <span class="brand-cup" aria-hidden="true">☕</span>
+          <span class="brand-mark" aria-hidden="true">♥</span>
           <span><small>RED THREAD QUEST</small>红线挑战二周年咖啡厅</span>
         </a>
         <div class="header-right">
@@ -42,45 +42,44 @@
     </header>
 
     <main>
-      <section class="page-hero reveal">
+      <section class="page-hero">
         <button class="art art--page" type="button" aria-label="点一下"><img src="../images/deco/sketch.png" alt="" draggable="false" /></button>
-        <p class="eyebrow"><span class="eyebrow-dot"></span>EVENT INFO</p>
+        <p class="eyebrow">EVENT INFO</p>
         <h1>活动信息</h1>
         <p class="page-note">地点、交通方式和举办时间都整理在这里。</p>
       </section>
 
-      <section class="section reveal">
-        <div class="info-grid">
-          <article class="info-card info-card--address">
-            <div class="card-icon">⌂</div>
-            <p class="card-label">活动地点</p>
-            <h3>카페 이상현상</h3>
-            <p class="card-detail">서울특별시 마포구 와우산로35길 9-7 B1F<br />韩国首尔麻浦区 · 地下一层（B1F）<br />打车或导航时可直接出示上方韩文地址</p>
+      <section class="section">
+        <div class="info-block">
+          <h2 class="info-label">活动地点</h2>
+          <div class="info-body">
+            <p class="venue-name">카페 이상현상</p>
+            <p class="venue-addr">서울특별시 마포구 와우산로35길 9-7 B1F</p>
+            <p class="info-note">韩国首尔麻浦区 · 地下一层（B1F）。打车或导航时可直接出示上方韩文地址。</p>
             <div class="map-links">
               <a href="https://map.naver.com/p/search/%EC%99%80%EC%9A%B0%EC%82%B0%EB%A1%9C35%EA%B8%B8%209-7" target="_blank" rel="noopener">Naver 地图 ↗</a>
               <a href="https://map.kakao.com/?q=%EC%99%80%EC%9A%B0%EC%82%B0%EB%A1%9C35%EA%B8%B8%209-7" target="_blank" rel="noopener">Kakao 地图 ↗</a>
               <a href="https://www.google.com/maps/search/?api=1&query=%EC%84%9C%EC%9A%B8%ED%8A%B9%EB%B3%84%EC%8B%9C%20%EB%A7%88%ED%8F%AC%EA%B5%AC%20%EC%99%80%EC%9A%B0%EC%82%B0%EB%A1%9C35%EA%B8%B8%209-7" target="_blank" rel="noopener">Google 地图 ↗</a>
             </div>
-          </article>
-          <article class="info-card info-card--transport">
-            <div class="card-icon">⌁</div>
-            <p class="card-label">交通方式</p>
-            <ul class="transport-list">
-              <li><b>地铁</b>弘大入口站（2号线 / 机场铁路 / 京义中央线），步行约 5–10 分钟</li>
-              <li><b>备选</b>新村站（2号线），步行约 10–15 分钟</li>
-              <li><b>提示</b>弘大一带停车位少，建议乘坐地铁前往；具体出口和路线请以地图导航为准</li>
-            </ul>
-          </article>
-          <article class="info-card info-card--hours">
-            <div class="card-icon">◷</div>
-            <p class="card-label">举办时间</p>
-            <h3>2027.01.09 – 01.10</h3>
-            <p class="card-detail">每日营业：【00:00 — 00:00】<br />最后入场：【00:00】</p>
-            <span class="card-tag">请按场次到店</span>
-          </article>
+          </div>
         </div>
-        <!-- 有店铺照片或地图截图时，把下面换成 <img class="map-box" src="../images/map.jpg" alt=""> -->
-        <div class="map-box is-placeholder">地图 / 店铺照片待上传</div>
+        <div class="info-block">
+          <h2 class="info-label">交通方式</h2>
+          <dl class="info-body info-dl">
+            <dt>地铁</dt><dd>弘大入口站（2号线 / 机场铁路 / 京义中央线），步行约 5–10 分钟</dd>
+            <dt>备选</dt><dd>新村站（2号线），步行约 10–15 分钟</dd>
+            <dt>提示</dt><dd>弘大一带停车位少，建议乘坐地铁前往；具体出口和路线请以地图导航为准</dd>
+          </dl>
+        </div>
+        <div class="info-block">
+          <h2 class="info-label">举办时间</h2>
+          <dl class="info-body info-dl">
+            <dt>日期</dt><dd>2027.01.09 – 01.10</dd>
+            <dt>营业</dt><dd>【00:00 — 00:00】</dd>
+            <dt>最后入场</dt><dd>【00:00】</dd>
+            <dt>提示</dt><dd>请按预约场次到店</dd>
+          </dl>
+        </div>
       </section>
       <nav class="pager" aria-label="翻页"><a class="prev" href="index.html"><small>← 上一页</small><strong>首页</strong></a><a class="next" href="sessions.html"><small>下一页 →</small><strong>场次</strong></a></nav>
     </main>

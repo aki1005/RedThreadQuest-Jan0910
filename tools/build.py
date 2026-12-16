@@ -106,7 +106,7 @@ def header(current):
     <header class="site-header">
       <div class="header-inner">
         <a class="brand" href="index.html">
-          <span class="brand-cup" aria-hidden="true">☕</span>
+          <span class="brand-mark" aria-hidden="true">♥</span>
           <span><small>RED THREAD QUEST</small>{site_name()}</span>
         </a>
         <div class="header-right">
@@ -181,9 +181,9 @@ def page_hero(eyebrow, title, note):
     art = PAGE_ART[_page_art_i[0] % len(PAGE_ART)]
     _page_art_i[0] += 1
     cls = "art art--page sticker" if art.endswith(".jpg") else "art art--page"
-    return f"""      <section class="page-hero reveal">
+    return f"""      <section class="page-hero">
         <button class="{cls}" type="button" aria-label="{L('点一下', '눌러 보세요')}"><img src="../images/deco/{art}" alt="" draggable="false" /></button>
-        <p class="eyebrow"><span class="eyebrow-dot"></span>{eyebrow}</p>
+        <p class="eyebrow">{eyebrow}</p>
         <h1>{title}</h1>
         <p class="page-note">{note}</p>
       </section>
@@ -195,12 +195,13 @@ def page_hero(eyebrow, title, note):
 # ============================================================
 def page_index():
     quick = "\n".join(
-        f"""          <a class="quick-card" href="{slug}.html">
-            <span class="q-icon" aria-hidden="true">{icon}</span>
+        f"""          <a class="guide-row" href="{slug}.html">
+            <span class="g-num">{i:02d}</span>
             <strong>{name}</strong>
-            <span class="q-desc">{desc}</span>
+            <span class="g-desc">{desc}</span>
+            <span class="g-arrow" aria-hidden="true">→</span>
           </a>"""
-        for slug, name, icon, desc in pages()[1:]
+        for i, (slug, name, icon, desc) in enumerate(pages()[1:], 1)
     )
     # 新公告加在最上面
     news = [
@@ -210,9 +211,9 @@ def page_index():
         f'          <li><time datetime="{d}">{d.replace("-", ".")}</time><p><span class="news-tag">{tag}</span>{text}</p></li>'
         for d, tag, text in news
     )
-    return f"""      <section class="hero reveal">
+    return f"""      <section class="hero" data-enter>
         <div class="hero-copy">
-          <p class="eyebrow"><span class="eyebrow-dot"></span>RED THREAD QUEST · 2ND ANNIVERSARY CAFE</p>
+          <p class="eyebrow">RED THREAD QUEST · 2ND ANNIVERSARY CAFE</p>
           <h1>{L('红线挑战<br /><em>二周年咖啡厅</em>', '홍실 퀘스트<br /><em>2주년 카페</em>')}</h1>
           <ul class="hero-facts">
             <li><b>{L('日期', '일정')}</b>{date_text()}</li>
@@ -240,14 +241,14 @@ def page_index():
         </div>
       </section>
 
-      <section class="section reveal">
+      <section class="section">
         <h2>{L('活动指南', '행사 안내')}</h2>
-        <div class="quick-grid">
+        <div class="guide-list">
 {quick}
         </div>
       </section>
 
-      <section class="section reveal">
+      <section class="section">
         <h2>{L('最新公告', '최신 공지')}</h2>
         <ul class="news-list">
 {news_html}
@@ -258,38 +259,37 @@ def page_index():
 
 def page_info():
     return page_hero("EVENT INFO", L("活动信息", "행사 정보"), L("地点、交通方式和举办时间都整理在这里。", "장소, 교통편, 운영 시간을 한눈에 확인하세요.")) + f"""
-      <section class="section reveal">
-        <div class="info-grid">
-          <article class="info-card info-card--address">
-            <div class="card-icon">⌂</div>
-            <p class="card-label">{L('活动地点', '장소')}</p>
-            <h3>{VENUE_NAME}</h3>
-            <p class="card-detail">{VENUE_ADDR_KO}<br />{L('韩国首尔麻浦区 · 地下一层（B1F）<br />打车或导航时可直接出示上方韩文地址', '지하 1층 (B1F)')}</p>
+      <section class="section">
+        <div class="info-block">
+          <h2 class="info-label">{L('活动地点', '장소')}</h2>
+          <div class="info-body">
+            <p class="venue-name">{VENUE_NAME}</p>
+            <p class="venue-addr">{VENUE_ADDR_KO}</p>
+            <p class="info-note">{L('韩国首尔麻浦区 · 地下一层（B1F）。打车或导航时可直接出示上方韩文地址。', '지하 1층 (B1F)')}</p>
             <div class="map-links">
               <a href="{NAVER_MAP}" target="_blank" rel="noopener">{L('Naver 地图', '네이버 지도')} ↗</a>
               <a href="{KAKAO_MAP}" target="_blank" rel="noopener">{L('Kakao 地图', '카카오맵')} ↗</a>
               <a href="{GOOGLE_MAP}" target="_blank" rel="noopener">{L('Google 地图', '구글 지도')} ↗</a>
             </div>
-          </article>
-          <article class="info-card info-card--transport">
-            <div class="card-icon">⌁</div>
-            <p class="card-label">{L('交通方式', '교통편')}</p>
-            <ul class="transport-list">
-              <li><b>{L('地铁', '지하철')}</b>{L('弘大入口站（2号线 / 机场铁路 / 京义中央线），步行约 5–10 分钟', '홍대입구역 (2호선 / 공항철도 / 경의중앙선)에서 도보 약 5~10분')}</li>
-              <li><b>{L('备选', '기타')}</b>{L('新村站（2号线），步行约 10–15 分钟', '신촌역 (2호선)에서 도보 약 10~15분')}</li>
-              <li><b>{L('提示', '안내')}</b>{L('弘大一带停车位少，建议乘坐地铁前往；具体出口和路线请以地图导航为准', '홍대 일대는 주차가 어려우니 대중교통 이용을 권장합니다. 출구와 경로는 지도 앱에서 확인해 주세요')}</li>
-            </ul>
-          </article>
-          <article class="info-card info-card--hours">
-            <div class="card-icon">◷</div>
-            <p class="card-label">{L('举办时间', '운영 기간')}</p>
-            <h3>2027.01.09 – 01.10</h3>
-            <p class="card-detail">{L('每日营业：【00:00 — 00:00】<br />最后入场：【00:00】', '운영 시간: 【00:00 — 00:00】<br />마지막 입장: 【00:00】')}</p>
-            <span class="card-tag">{L('请按场次到店', '예약 회차에 맞춰 방문해 주세요')}</span>
-          </article>
+          </div>
         </div>
-        <!-- 有店铺照片或地图截图时，把下面换成 <img class="map-box" src="../images/map.jpg" alt=""> -->
-        <div class="map-box is-placeholder">{L('地图 / 店铺照片待上传', '지도 / 매장 사진 업로드 예정')}</div>
+        <div class="info-block">
+          <h2 class="info-label">{L('交通方式', '교통편')}</h2>
+          <dl class="info-body info-dl">
+            <dt>{L('地铁', '지하철')}</dt><dd>{L('弘大入口站（2号线 / 机场铁路 / 京义中央线），步行约 5–10 分钟', '홍대입구역 (2호선 / 공항철도 / 경의중앙선)에서 도보 약 5~10분')}</dd>
+            <dt>{L('备选', '기타')}</dt><dd>{L('新村站（2号线），步行约 10–15 分钟', '신촌역 (2호선)에서 도보 약 10~15분')}</dd>
+            <dt>{L('提示', '안내')}</dt><dd>{L('弘大一带停车位少，建议乘坐地铁前往；具体出口和路线请以地图导航为准', '홍대 일대는 주차가 어려우니 대중교통 이용을 권장합니다. 출구와 경로는 지도 앱에서 확인해 주세요')}</dd>
+          </dl>
+        </div>
+        <div class="info-block">
+          <h2 class="info-label">{L('举办时间', '운영 기간')}</h2>
+          <dl class="info-body info-dl">
+            <dt>{L('日期', '날짜')}</dt><dd>2027.01.09 – 01.10</dd>
+            <dt>{L('营业', '운영')}</dt><dd>【00:00 — 00:00】</dd>
+            <dt>{L('最后入场', '마지막 입장')}</dt><dd>【00:00】</dd>
+            <dt>{L('提示', '안내')}</dt><dd>{L('请按预约场次到店', '예약 회차에 맞춰 방문해 주세요')}</dd>
+          </dl>
+        </div>
       </section>
 """
 
@@ -324,7 +324,7 @@ def page_sessions():
             f'        <div class="batch-list day-panel" id="day-{i}" role="tabpanel" aria-labelledby="tab-day-{i}"{"" if first else " hidden"}>\n{cards}\n        </div>'
         )
     return page_hero("SESSIONS", L("活动场次", "입장 회차"), L("先选日期，再点击场次查看详细提醒。", "날짜를 선택한 뒤 회차를 눌러 자세한 안내를 확인하세요.")) + f"""
-      <section class="section reveal">
+      <section class="section">
         <div class="day-tabs" role="tablist" aria-label="{L('选择日期', '날짜 선택')}">
 {chr(10).join(tabs)}
         </div>
@@ -335,7 +335,7 @@ def page_sessions():
 
 def page_booking():
     return page_hero("HOW TO BOOK", L("预约方式", "예약 안내"), L("名额有限，请留意预约开放时间。", "정원이 한정되어 있으니 예약 오픈 일정을 꼭 확인해 주세요.")) + f"""
-      <section class="section reveal">
+      <section class="section">
         <ol class="steps">
           <li>
             <span class="step-num">1</span>
@@ -412,28 +412,28 @@ def page_goods():
                else f'<div class="gallery-img is-placeholder">{L("宣传图待上传", "이미지 준비 중")}</div>')
         gal.append(f'          <figure class="gallery-item">{pic}<figcaption>{cap}</figcaption></figure>')
     return page_hero("GOODS &amp; MERCH", L("活动制品", "굿즈"), L("图片仅供参考，请以实物为准。点击图片可放大查看。<br />本页图片版权归主办方所有，禁止保存、转载、二次加工及用于 AI 训练。", "이미지는 참고용이며 실제 상품과 다를 수 있습니다. 이미지를 누르면 크게 볼 수 있습니다.<br />모든 이미지의 저작권은 주최 측에 있으며, 저장·재배포·2차 가공 및 AI 학습 이용을 금지합니다.")) + f"""
-      <section class="section reveal">
+      <section class="section">
         <div class="note-box">
           <strong>{L('领取方式', '수령 방법')}</strong>
           <p>{L('本次活动的所有制品均为无料，不单独售卖。在活动现场购买饮品即可获得。', '이번 카페의 모든 굿즈는 무료 특전으로, 별도 판매하지 않습니다. 현장에서 음료를 구매하시면 받으실 수 있습니다.')}</p>
         </div>
       </section>
 
-      <section class="section reveal">
+      <section class="section">
         <h2>{L('普通无料', '일반 특전')}</h2>
         <div class="goods-grid">
 {chr(10).join(cards)}
         </div>
       </section>
 
-      <section class="section reveal">
+      <section class="section">
         <h2>{L('抽奖无料', '추첨 특전')}</h2>
         <div class="note-box">
           <p>{L('抽奖无料的内容稍后公布，敬请期待。', '추첨 특전 내용은 추후 공개됩니다. 조금만 기다려 주세요.')}</p>
         </div>
       </section>
 
-      <section class="section reveal">
+      <section class="section">
         <h2>{L('宣传图', '홍보 이미지')}</h2>
         <div class="gallery">
 {chr(10).join(gal)}
@@ -461,14 +461,14 @@ def page_guide():
     rules_html = "\n".join(f"          <li><span>{circled[i]}</span>{r}</li>" for i, r in enumerate(rules))
     faq_html = "\n".join(f"          <details><summary>{q}</summary><p>{a}</p></details>" for q, a in faqs)
     return page_hero("BEFORE YOU GO", L("须知 &amp; 问答", "유의사항 &amp; FAQ"), L("为了让每位来访者都开心，请花一分钟看完。", "모두가 즐거운 시간을 보낼 수 있도록 잠시만 읽어 주세요.")) + f"""
-      <section class="section reveal">
+      <section class="section">
         <h2>{L('入场须知', '입장 유의사항')}</h2>
         <ul class="rules-grid">
 {rules_html}
         </ul>
       </section>
 
-      <section class="section reveal">
+      <section class="section">
         <h2>{L('常见问题', '자주 묻는 질문')}</h2>
         <div class="faq-list">
 {faq_html}
