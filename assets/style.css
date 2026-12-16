@@ -76,8 +76,8 @@ main, .footer-inner { margin: auto; max-width: 1160px; }
 h1 { font-size: clamp(36px, 5vw, 64px); letter-spacing: -.05em; line-height: 1.2; margin-bottom: 20px; }
 h1 em { color: var(--blue-deep); font-style: normal; }
 .hero-lede { color: var(--muted); font-size: 15px; line-height: 1.9; }
-.hero-facts { display: flex; flex-wrap: wrap; gap: 10px; list-style: none; margin: 4px 0 18px; padding: 0; }
-.hero-facts li { background: var(--paper); border: 1px solid var(--line); border-radius: 20px; font-size: 14px; padding: 8px 15px; }
+.hero-facts { display: flex; flex-wrap: wrap; gap: 6px 26px; list-style: none; margin: 4px 0 18px; padding: 0; }
+.hero-facts li { font-size: 15px; padding: 4px 0; }
 .hero-facts b { color: var(--blue-deep); font-size: 11px; margin-right: 8px; }
 .countdown { align-items: baseline; display: flex; flex-wrap: wrap; gap: 4px 12px; margin-bottom: 22px; }
 .countdown-label { color: var(--muted); font-size: 13px; }

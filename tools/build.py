@@ -214,7 +214,6 @@ def page_index():
         <div class="hero-copy">
           <p class="eyebrow"><span class="eyebrow-dot"></span>RED THREAD QUEST · 2ND ANNIVERSARY CAFE</p>
           <h1>{L('红线挑战<br /><em>二周年咖啡厅</em>', '홍실 퀘스트<br /><em>2주년 카페</em>')}</h1>
-          <p class="hero-lede">{L('【待填写：一两句活动介绍】<br />在这里写活动主题或想对来访者说的话。', '【입력 예정: 행사 소개 한두 문장】<br />행사 테마나 방문객에게 전하고 싶은 말을 적어 주세요.')}</p>
           <ul class="hero-facts">
             <li><b>{L('日期', '일정')}</b>{date_text()}</li>
             <li><b>{L('地点', '장소')}</b>{L('韩国首尔 · 弘大', '서울 마포구 · 홍대')}</li>
