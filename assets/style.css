@@ -324,3 +324,22 @@ img.goods-img, img.gallery-img, .lightbox img { -webkit-touch-callout: none; -we
 @keyframes chibi-shadow { 40%, 55% { transform: scale(.55); opacity: .5; } }
 @media (prefers-reduced-motion: reduce) { .art--chibi.is-jump .chibi-jump, .art--chibi.is-jump:after { animation: none; } }
 .art--chibi .say-bubble { animation: say-in .3s ease-out .6s backwards; top: -30px; }
+
+/* 首页结尾插画：白底用正片叠底融进背景（不改原图），两人各占一半，点击后互相靠近 */
+.pair-section { padding-bottom: 24px; text-align: center; }
+.pair-art { aspect-ratio: 2000 / 1478; margin: 0 auto; max-width: 560px; position: relative; width: 100%; }
+.art--pair { height: 100%; mix-blend-mode: multiply; top: 0; }
+.art--pair-l { left: 0; width: 49.2%; }
+.art--pair-r { left: 49.2%; width: 50.8%; }
+.pair-move { display: block; height: 100%; overflow: hidden; position: relative; transition: transform .5s cubic-bezier(.3,1.5,.5,1); transform-origin: 50% 100%; }
+.pair-move img { max-width: none; position: absolute; top: 0; }
+.art--pair-l .pair-move img { left: 0; width: 203.25%; }
+.art--pair-r .pair-move img { left: -96.85%; width: 196.85%; }
+.art--pair.is-pop { animation: none; }
+.art--pair-l:hover .pair-move { transform: rotate(-2deg); }
+.art--pair-r:hover .pair-move { transform: rotate(2deg); }
+.pair-art.is-close .art--pair-l .pair-move { transform: translateX(2.5%) rotate(3deg); }
+.pair-art.is-close .art--pair-r .pair-move { transform: translateX(-2.5%) rotate(-3deg); }
+.pair-hint { color: var(--pink-ink); font-size: 13px; font-weight: 700; margin: 6px 0 0; transition: opacity .3s; }
+.pair-hint.is-gone { opacity: 0; }
+@media (prefers-reduced-motion: reduce) { .pair-move { transition: none; } }

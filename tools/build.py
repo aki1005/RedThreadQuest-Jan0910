@@ -254,6 +254,15 @@ def page_index():
 {news_html}
         </ul>
       </section>
+
+      <!-- 结尾插画：一张图左右各显示一半，点任意一人两人会靠近，中间飘出爱心和蓝色小花 -->
+      <section class="section pair-section">
+        <div class="pair-art" aria-label="{L('主办方原创插画', '주최 측 오리지널 일러스트')}">
+          <button class="art art--pair art--pair-l" type="button" aria-label="{L('点一下', '눌러 보세요')}"><span class="pair-move"><img src="../images/deco/pair.webp" alt="" draggable="false" loading="lazy" /></span></button>
+          <button class="art art--pair art--pair-r" type="button" aria-label="{L('点一下', '눌러 보세요')}"><span class="pair-move"><img src="../images/deco/pair.webp" alt="" draggable="false" loading="lazy" /></span></button>
+        </div>
+        <p class="pair-hint" aria-hidden="true">{L('点点看 ♡', '눌러 보세요 ♡')}</p>
+      </section>
 """
 
 

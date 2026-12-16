@@ -110,9 +110,8 @@ document.querySelectorAll(".reveal").forEach((section) => revealObserver.observe
 
 // ---------- 插画互动：点击弹跳 + 飘爱心；首页插画跟随鼠标轻微视差 ----------
 const reduceMotion = window.matchMedia("(prefers-reduced-motion: reduce)").matches;
-function burstHearts(x, y) {
+function burstHearts(x, y, marks = ["♥", "♡", "♥", "✧"]) {
   if (reduceMotion) return;
-  const marks = ["♥", "♡", "♥", "✧"];
   for (let i = 0; i < 6; i++) {
     const h = document.createElement("span");
     h.className = "float-heart";
@@ -122,7 +121,7 @@ function burstHearts(x, y) {
     h.style.setProperty("--dx", (Math.random() * 120 - 60).toFixed(0) + "px");
     h.style.setProperty("--rot", (Math.random() * 60 - 30).toFixed(0) + "deg");
     if (i % 3 === 0) h.style.color = "var(--thread)";
-    if (i % 3 === 1) h.style.color = "var(--blue-deep)";
+    if (i % 3 === 1 || h.textContent === "✿") h.style.color = "var(--blue-deep)";
     document.body.appendChild(h);
     setTimeout(() => h.remove(), 1200);
   }
@@ -132,6 +131,18 @@ document.querySelectorAll(".art").forEach((art) => {
     const r = art.getBoundingClientRect();
     const x = e.clientX || r.left + r.width / 2;
     const y = e.clientY || r.top + r.height / 2;
+    const pair = art.closest(".pair-art");
+    if (pair) {
+      // 结尾插画：两人靠近，中间飘爱心和蓝色小花，一会儿后分开
+      const pr = pair.getBoundingClientRect();
+      pair.classList.add("is-close");
+      burstHearts(pr.left + pr.width / 2, pr.top + pr.height * 0.45, ["♥", "✿", "♡", "✿"]);
+      clearTimeout(pair._t);
+      pair._t = setTimeout(() => pair.classList.remove("is-close"), 1800);
+      const ph = document.querySelector(".pair-hint");
+      if (ph) ph.classList.add("is-gone");
+      return;
+    }
     const cls = art.classList.contains("art--chibi") ? "is-jump" : "is-pop";
     art.classList.remove(cls);
     void art.offsetWidth;
