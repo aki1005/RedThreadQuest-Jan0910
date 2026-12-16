@@ -159,7 +159,7 @@ h1 em { color: var(--blue-deep); font-style: normal; }
 .goods-img { aspect-ratio: 3 / 4; border-radius: 18px; display: block; object-fit: cover; transition: transform .3s; width: 100%; }
 .goods-card:hover img.goods-img { transform: scale(1.02); }
 img.goods-img, img.gallery-img { cursor: zoom-in; }
-.goods-body { padding: 14px 2px 0; }
+.goods-name { font-size: 17px; margin: 14px 2px 0; }
 .goods-type { color: var(--blue-deep); font-size: 12px; font-weight: 700; }
 .goods-body h3 { font-size: 18px; margin: 4px 0 4px; }
 .goods-meta { color: var(--muted); font-size: 13px; line-height: 1.7; margin-bottom: 4px; }

@@ -366,21 +366,26 @@ def page_booking():
 """
 
 
-# 普通无料：(类型, 名称, 规格说明（可留空 ""）, 图片文件名或 None)，图片放在 images/goods/
-# 全部为无料：现场购买饮品即可获得，不单独售卖
+# 普通无料：(制品类型, 图片文件名)，图片放在 images/goods/，卡片上只显示类型
 def goods_items():
-    paper, badge, acrylic = L("纸品", "지류"), L("徽章", "뱃지"), L("亚克力", "아크릴")
     return [
-        (paper, L("明信片 ①", "포스트카드 ①"), "", "goods-01.jpg"),
-        (paper, L("明信片 ②", "포스트카드 ②"), "", "goods-02.jpg"),
-        (badge, L("徽章套组", "뱃지 세트"), "", "goods-03.jpg"),
-        (acrylic, L("亚克力挂件", "아크릴 키링"), "", "goods-04.jpg"),
-        (acrylic, L("亚克力小立牌", "코롯토"), "", "goods-05.jpg"),
-        (paper, L("明信片 ③", "포스트카드 ③"), "", "goods-06.jpg"),
-        (paper, L("方卡", "스퀘어 카드"), "", "goods-07.jpg"),
-        (paper, L("拍立得", "폴라로이드"), "", "goods-08.jpg"),
-        (paper, L("明信片 ④", "포스트카드 ④"), "", "goods-09.jpg"),
-        (paper, L("透明小卡", "투명 포토카드"), "", "goods-10.jpg"),
+        (L("明信片", "포스트카드"), "goods-01.jpg"),
+        (L("明信片", "포스트카드"), "goods-02.jpg"),
+        (L("徽章套组", "뱃지 세트"), "goods-03.jpg"),
+        (L("亚克力挂件", "아크릴 키링"), "goods-04.jpg"),
+        (L("亚克力小立牌", "코롯토"), "goods-05.jpg"),
+        (L("明信片", "포스트카드"), "goods-06.jpg"),
+        (L("方卡", "스퀘어 카드"), "goods-07.jpg"),
+        (L("拍立得", "폴라로이드"), "goods-08.jpg"),
+        (L("明信片", "포스트카드"), "goods-09.jpg"),
+        (L("透明小卡", "투명 포토카드"), "goods-10.jpg"),
+        (L("毛毡杯垫", "펠트 컵받침"), "goods-11.jpg"),
+        (L("明信片", "포스트카드"), "goods-12.jpg"),
+        (L("明信片", "포스트카드"), "goods-13.jpg"),
+        (L("明信片", "포스트카드"), "goods-14.jpg"),
+        (L("透明小卡", "투명 포토카드"), "goods-15.jpg"),
+        (L("亚克力立牌", "아크릴 스탠드"), "goods-16.jpg"),
+        (L("亚克力旋转立牌", "아크릴 회전 스탠드"), "goods-17.jpg"),
     ]
 
 
@@ -395,16 +400,12 @@ def posters():
 
 def page_goods():
     cards = []
-    for typ, name, meta, img in goods_items():
+    for name, img in goods_items():
         pic = (f'<img class="goods-img" src="../images/goods/{img}" alt="{name}" loading="lazy" />' if img
                else f'<div class="goods-img is-placeholder">{L("图片待上传", "이미지 준비 중")}</div>')
         cards.append(f"""          <article class="goods-card">
             {pic}
-            <div class="goods-body">
-              <span class="goods-type">{typ}</span>
-              <h3>{name}</h3>
-{f'              <p class="goods-meta">{meta}</p>' + chr(10) if meta else ""}              <p class="goods-price">{L("无料", "무료")}<span>{L("购买饮品即可获得", "음료 구매 시 증정")}</span></p>
-            </div>
+            <h3 class="goods-name">{name}</h3>
           </article>""")
     gal = []
     for cap, img in posters():
